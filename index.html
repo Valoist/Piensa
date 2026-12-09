@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valor Absoluto | Clases Particulares y Recursos Académicos</title>
+  <style>
+    :root {
+      --azul-oxford: #0A2540;
+      --azul-medio: #13385E;
+      --oro-azafran: #D4AF37;
+      --oro-claro: #F4C430;
+      --fondo: #F4F6F9;
+      --blanco: #FFFFFF;
+      --texto: #1E293B;
+      --texto-suave: #475569;
+      --borde: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Barra de navegación */
+    header {
+      background-color: var(--azul-oxford);
+      border-bottom: 3px solid var(--oro-azafran);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: var(--blanco);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .brand span {
+      color: var(--oro-claro);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    nav a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover, nav a.activo {
+      background-color: var(--azul-medio);
+      color: var(--oro-claro);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--azul-oxford) 0%, var(--azul-medio) 100%);
+      color: var(--blanco);
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--oro-azafran);
+      color: var(--oro-claro);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 .barras {
+      color: var(--oro-claro);
+      font-weight: 400;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #E2E8F0;
+      font-size: 1.05rem;
+    }
+
+    /* Contenido principal */
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      flex: 1;
+    }
+
+    .seccion-titulo {
+      font-size: 1.25rem;
+      color: var(--azul-oxford);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--borde);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .seccion-titulo::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.2rem;
+      background-color: var(--oro-azafran);
+      border-radius: 2px;
+    }
+
+    /* Tarjetas de navegación interna */
+    .grid-secciones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .card-nav {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 6px -1px rgba(10, 37, 64, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-nav:hover {
+      transform: translateY(-4px);
+      border-color: var(--oro-azafran);
+      box-shadow: 0 10px 15px -3px rgba(10, 37, 64, 0.1);
+    }
+
+    .card-nav h3 {
+      color: var(--azul-oxford);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-nav p {
+      color: var(--texto-suave);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-link-texto {
+      color: var(--azul-oxford);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .card-nav:hover .card-link-texto {
+      color: #B48A1E;
+    }
+
+    /* Botones de contacto */
+    .grid-contacto {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .btn-contacto {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.25rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-contacto:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background-color: #16A34A;
+      color: var(--blanco);
+    }
+
+    .btn-instagram {
+      background-color: var(--azul-oxford);
+      color: var(--oro-claro);
+      border: 1px solid var(--oro-azafran);
+    }
+
+    .btn-email {
+      background-color: var(--blanco);
+      color: var(--azul-oxford);
+      border: 1px solid var(--azul-oxford);
+    }
+
+    .btn-youtube {
+      background-color: #DC2626;
+      color: var(--blanco);
+    }
+
+    footer {
+      background-color: var(--azul-oxford);
+      color: #94A3B8;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand"><span>|</span> Valor Absoluto <span>|</span></a>
+      <nav>
+        <a href="index.html" class="activo">Inicio</a>
+        <a href="promociones.html">Promociones</a>
+        <a href="recursos.html">Material Drive</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">Clases Particulares &amp; Formación</div>
+    <h1><span class="barras">|</span> Valor Absoluto <span class="barras">|</span></h1>
+    <p>Acompañamiento académico en Matemática, Física, Química y materias universitarias. Claridad conceptual para avanzar con seguridad.</p>
+  </section>
+
+  <main>
+    <h2 class="seccion-titulo">Explora nuestro espacio</h2>
+    <div class="grid-secciones">
+      <a href="promociones.html" class="card-nav">
+        <div>
+          <h3>Promociones y Packs</h3>
+          <p>Conoce los descuentos por bloques de horas, clases grupales y beneficios vigentes para preparar tus exámenes.</p>
+        </div>
+        <span class="card-link-texto">Ver promociones &rarr;</span>
+      </a>
+
+      <a href="recursos.html" class="card-nav">
+        <div>
+          <h3>Biblioteca en Google Drive</h3>
+          <p>Accede directamente a carpetas compartidas con guías resueltas, tablas de fórmulas y material de práctica.</p>
+        </div>
+        <span class="card-link-texto">Ir a los recursos &rarr;</span>
+      </a>
+
+      <a href="nosotros.html" class="card-nav">
+        <div>
+          <h3>Sobre Valor Absoluto</h3>
+          <p>Descubre nuestra metodología de enseñanza, por qué elegimos este nombre y qué nos inspira cada día.</p>
+        </div>
+        <span class="card-link-texto">Conocer más &rarr;</span>
+      </a>
+    </div>
+
+    <h2 class="seccion-titulo">Canales de contacto directo</h2>
+    <div class="grid-contacto">
+      <!-- REEMPLAZAR EL NÚMERO DE WHATSAPP AQUÍ (ej: 5493810000000) -->
+      <a href="https://wa.me/5493810000000?text=Hola%20Valor%20Absoluto,%20quisiera%20consultar%20por%20clases." target="_blank" rel="noopener noreferrer" class="btn-contacto btn-whatsapp">
+        WhatsApp Directo
+      </a>
+
+      <!-- REEMPLAZAR TU USUARIO DE INSTAGRAM AQUÍ -->
+      <a href="https://instagram.com/tu_usuario" target="_blank" rel="noopener noreferrer" class="btn-contacto btn-instagram">
+        Instagram
+      </a>
+
+      <!-- REEMPLAZAR TU CORREO ELECTRÓNICO AQUÍ -->
+      <a href="mailto:contacto@valorabsoluto.com" class="btn-contacto btn-email">
+        Correo Electrónico
+      </a>
+
+      <!-- REEMPLAZAR TU CANAL DE YOUTUBE O ENLACE EXTRA AQUÍ -->
+      <a href="https://youtube.com/@tu_canal" target="_blank" rel="noopener noreferrer" class="btn-contacto btn-youtube">
+        Canal de YouTube
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Valor Absoluto. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promociones | Valor Absoluto</title>
+  <style>
+    :root {
+      --azul-oxford: #0A2540;
+      --azul-medio: #13385E;
+      --oro-azafran: #D4AF37;
+      --oro-claro: #F4C430;
+      --fondo: #F4F6F9;
+      --blanco: #FFFFFF;
+      --texto: #1E293B;
+      --texto-suave: #475569;
+      --borde: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: var(--azul-oxford);
+      border-bottom: 3px solid var(--oro-azafran);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: var(--blanco);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .brand span {
+      color: var(--oro-claro);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    nav a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover, nav a.activo {
+      background-color: var(--azul-medio);
+      color: var(--oro-claro);
+    }
+
+    .page-header {
+      background-color: var(--azul-oxford);
+      color: var(--blanco);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      color: #CBD5E1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      flex: 1;
+    }
+
+    .volver-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--azul-oxford);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .volver-link:hover {
+      text-decoration: underline;
+    }
+
+    .grid-promos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .promo-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 6px -1px rgba(10, 37, 64, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-card.destacada {
+      border: 2px solid var(--oro-azafran);
+    }
+
+    .etiqueta-promo {
+      display: inline-block;
+      background-color: var(--azul-oxford);
+      color: var(--oro-claro);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      align-self: flex-start;
+    }
+
+    .promo-card h2 {
+      color: var(--azul-oxford);
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .promo-descuento {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #B48A1E;
+      margin-bottom: 0.75rem;
+    }
+
+    .promo-card ul {
+      list-style: none;
+      margin-bottom: 1.5rem;
+      color: var(--texto-suave);
+      font-size: 0.93rem;
+    }
+
+    .promo-card ul li {
+      padding: 0.35rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .promo-card ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--oro-azafran);
+      font-weight: bold;
+    }
+
+    .btn-consultar {
+      display: block;
+      text-align: center;
+      background-color: var(--azul-oxford);
+      color: var(--blanco);
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-consultar:hover {
+      background-color: var(--azul-medio);
+      color: var(--oro-claro);
+    }
+
+    footer {
+      background-color: var(--azul-oxford);
+      color: #94A3B8;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand"><span>|</span> Valor Absoluto <span>|</span></a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="promociones.html" class="activo">Promociones</a>
+        <a href="recursos.html">Material Drive</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <h1>Promociones Vigentes</h1>
+    <p>Opciones flexibles diseñadas para acompañar tu cursada o preparación intensiva de exámenes parciales y finales.</p>
+  </section>
+
+  <main>
+    <a href="index.html" class="volver-link">&larr; Volver al inicio</a>
+
+    <div class="grid-promos">
+      <!-- Promoción 1 -->
+      <article class="promo-card destacada">
+        <div>
+          <span class="etiqueta-promo">Más elegido</span>
+          <h2>Pack Intensivo de Examen</h2>
+          <div class="promo-descuento">15% OFF</div>
+          <ul>
+            <li>Bloque de 6 u 8 horas de clase personalizada.</li>
+            <li>Resolución de modelos de parciales y finales reales.</li>
+            <li>Horarios flexibles (presencial o virtual).</li>
+            <li>Seguimiento de dudas por mensajería entre clases.</li>
+          </ul>
+        </div>
+        <!-- REEMPLAZAR NÚMERO DE WHATSAPP AQUÍ -->
+        <a href="https://wa.me/5493810000000?text=Hola,%20me%20interesa%20el%20Pack%20Intensivo%20de%20Examen." target="_blank" rel="noopener noreferrer" class="btn-consultar">Consultar por este pack</a>
+      </article>
+
+      <!-- Promoción 2 -->
+      <article class="promo-card">
+        <div>
+          <span class="etiqueta-promo">Estudio en equipo</span>
+          <h2>Promo Dúo / Grupo Reducido</h2>
+          <div class="promo-descuento">20% OFF c/u</div>
+          <ul>
+            <li>Para 2 o 3 compañeros de la misma materia.</li>
+            <li>Dinámica colaborativa y práctica guiada.</li>
+            <li>Material de ejercitación compartido.</li>
+            <li>Ideal para preparar trabajos prácticos o cursadas.</li>
+          </ul>
+        </div>
+        <!-- REEMPLAZAR NÚMERO DE WHATSAPP AQUÍ -->
+        <a href="https://wa.me/5493810000000?text=Hola,%20queremos%20consultar%20por%20la%20Promo%20Duo." target="_blank" rel="noopener noreferrer" class="btn-consultar">Consultar promo grupal</a>
+      </article>
+
+      <!-- Promoción 3 -->
+      <article class="promo-card">
+        <div>
+          <span class="etiqueta-promo">Comunidad</span>
+          <h2>Programa de Referidos</h2>
+          <div class="promo-descuento">1 Clase Bonificada</div>
+          <ul>
+            <li>Recomienda Valor Absoluto a un compañero.</li>
+            <li>Cuando tu referido toma su primer pack, sumas crédito.</li>
+            <li>Acumulable para cualquier materia disponible.</li>
+            <li>Válido durante todo el ciclo lectivo.</li>
+          </ul>
+        </div>
+        <!-- REEMPLAZAR NÚMERO DE WHATSAPP AQUÍ -->
+        <a href="https://wa.me/5493810000000?text=Hola,%20quisiera%20consultar%20sobre%20el%20Programa%20de%20Referidos." target="_blank" rel="noopener noreferrer" class="btn-consultar">Consultar beneficios</a>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Valor Absoluto. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
